@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keel</title>
+<meta name="description" content="Keel measures what DeFi collateral can actually be sold or redeemed for, and lends against that number.">
+<meta property="og:title" content="Keel">
+<meta property="og:description" content="Collateral priced at its exit. Keel measures what DeFi collateral can actually be sold or redeemed for, and lends against that number.">
+<meta property="og:url" content="https://keelrisk.xyz/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@keelriskxyz">
+<meta name="theme-color" content="#0052ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230052ff'/%3E%3Cpath d='M7 12h18' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M11 12l5 11 5-11' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a product launch page: calm, exact, expensive
+   IDEA   the exit reading itself, shown as a finished app card, the way a wallet shows a balance
+   PICTURE a live card that flips between three real books: listed value, sellable value, and the gauge between them
+   COLOUR white or near-black ground, ink, one blue (#0052ff) that leads, warm clay (#d97757) only for the gap
+   TYPE   Inter Tight 600 for display, Inter for text
+   LAYOUT hero text left and card right on a laptop; title, card, text stacked on a phone; then full-width bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0b0d);--ink:light-dark(#0a0b0d,#f5f6f7);--soft:light-dark(#5b616e,#9aa0ab);--line:light-dark(#e8e9ec,#22252b);--card:light-dark(#f7f7f8,#14161a);--card2:light-dark(#ffffff,#1b1e23);--blue:#0052ff;--blue2:light-dark(#0040cc,#4d86ff);--clay:#d97757}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding-block:clamp(56px,8vw,128px);padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:clamp(18px,1.7vw,21px);color:var(--soft);line-height:1.55;max-width:56ch;margin:20px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line)}
+.navin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:14px max(5vw,20px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-right:auto}
+.brand svg{width:28px;height:28px}
+.nav a.l{text-decoration:none;color:var(--soft);font-size:15px;font-weight:500}
+.nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;background:var(--blue);color:#fff;transition:background .2s}
+.btn:hover{background:var(--blue2)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:640px){.nav a.l{display:none}}
+</style>
+<nav class="nav"><div class="navin">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0052ff"/><path d="M7 12h18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 12l5 11 5-11" fill="#fff"/></svg>Keel</a>
+  <a class="l" href="#gap">The gap</a>
+  <a class="l" href="#how">How it works</a>
+  <a class="l" href="#status">Status</a>
+  <a class="btn" href="#contact">Get an exit read</a>
+</div></nav>
+
+<style>
+.hero{padding-top:clamp(48px,7vw,104px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,6.2vw,80px)}
+.hero h1 span{color:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.app{background:var(--card);border-radius:32px;padding:clamp(20px,2.4vw,28px);box-shadow:0 1px 0 var(--line) inset,0 30px 60px -30px rgba(10,11,13,.25);animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tabs{display:flex;gap:6px;background:var(--card2);border-radius:999px;padding:5px;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:600 15px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.panel{background:var(--card2);border-radius:24px;margin-top:14px;padding:24px;box-shadow:inset 0 0 0 1px var(--line)}
+.ptop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.asset{display:flex;align-items:center;gap:12px}
+.coin{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px "Inter Tight",sans-serif;color:#fff;flex:none}
+.aname{font:600 19px/1.2 "Inter Tight",sans-serif}
+.asub{font-size:13px;color:var(--soft)}
+.pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--clay) 16%,transparent);color:var(--clay);white-space:nowrap}
+.gauge{position:relative;margin:18px auto 6px;max-width:340px}
+.gauge svg{width:100%;display:block}
+.gauge .read{position:absolute;left:0;right:0;bottom:0;text-align:center}
+.gauge .pct{font:600 clamp(40px,5vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.cap{font-size:13px;color:var(--soft);text-align:center;margin:10px auto 0;max-width:30ch}
+.rows{display:grid;gap:14px;margin-top:18px}
+.row{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.row .t{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{font-size:12.5px;color:var(--soft);margin:14px 4px 0}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Lend against what's real. <span>Price collateral at its exit.</span></h1>
+      <p class="lede">DeFi lenders list restaking tokens, vault shares and governance tokens at oracle price. When a position fails, the sale clears far below that mark. Keel measures what collateral can actually be sold or redeemed for, on chain, and caps credit at that number.</p>
+      <div class="ctas"><a class="btn" href="#contact">Get an exit read</a><a class="btn ghost" href="#how">How it works</a></div>
+    </div>
+    <div class="app" aria-label="Keel exit read">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="panel">
+        <div class="ptop">
+          <div class="asset"><span class="coin" id="coin"></span><div><div class="aname" id="aname"></div><div class="asub" id="asub"></div></div></div>
+          <span class="pill" id="pill"></span>
+        </div>
+        <div class="gauge">
+          <svg viewBox="0 0 200 112" aria-hidden="true"><path d="M16 100a84 84 0 0 1 168 0" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/><path id="arc" d="M16 100a84 84 0 0 1 168 0" fill="none" stroke="var(--blue)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .8s cubic-bezier(.2,.7,.2,1)"/></svg>
+          <div class="read"><div class="pct" id="pct"></div></div>
+        </div>
+        <div class="cap" id="cap"></div>
+        <div class="rows">
+          <div class="row"><span id="l1"></span><span class="t"><i id="b1" style="width:100%;background:var(--ink)"></i></span><b id="v1"></b></div>
+          <div class="row"><span>Sellable on chain</span><span class="t"><i id="b2" style="width:0;background:var(--blue)"></i></span><b id="v2"></b></div>
+        </div>
+      </div>
+      <p class="src" id="src"></p>
+    </div>
+  </div>
+</header>
+
+<style>
+.gap{background:var(--card)}
+.gap h2,.how h2,.built h2,.status h2{font-size:clamp(34px,4.4vw,56px);max-width:20ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:clamp(32px,4vw,56px)}
+.stat{background:var(--card2);border-radius:28px;padding:28px;box-shadow:inset 0 0 0 1px var(--line)}
+.stat .big{font:600 clamp(44px,5vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.stat .big small{font-size:.42em;color:var(--soft);letter-spacing:-.01em;margin-left:6px}
+.stat p{margin:12px 0 0;color:var(--soft);font-size:15.5px}
+.stat .big.c{color:var(--clay)}
+</style>
+<section class="band gap" id="gap">
+  <div class="wrap">
+    <h2>The oracle says one number. The market can pay another.</h2>
+    <p class="lede">A price feed reports the last trade. A liquidation has to sell the whole position into whatever depth exists that day. For the long tail of collateral, those two numbers are orders of magnitude apart, and most lenders only read the first one.</p>
+    <div class="stats">
+      <div class="stat"><div class="big">$549M<small>rsETH supply</small></div><p>Total supply, valued at oracle price.</p></div>
+      <div class="stat"><div class="big c">$0</div><p>What rsETH could sell for on chain inside a 15% price move, at block 26,518,100.</p></div>
+      <div class="stat"><div class="big c">0.29<small>ETH</small></div><p>Sellable exit for $70.6M of ezETH at the same block.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,56px)}
+.step{border-radius:28px;padding:28px;background:var(--card);position:relative}
+.step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px}
+.step .n svg{width:22px;height:22px}
+.step h3{font-size:26px;margin-bottom:10px}
+.step p{margin:0;color:var(--soft);font-size:15.5px}
+.s1 .n{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.s2 .n{background:color-mix(in srgb,#1e8e3e 14%,transparent);color:#1e8e3e}
+.s3 .n{background:color-mix(in srgb,var(--clay) 16%,transparent);color:var(--clay)}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>Measure the exit. Cap the credit. Settle through the issuer.</h2>
+    <div class="flow">
+      <div class="step s1"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16v-7"/></svg></div><h3>Measure</h3><p>Walk the real liquidity of every venue that trades the collateral, tick by tick, inside a fixed price band. Readings are aged and rate limited, so one block of borrowed depth can't fake it.</p></div>
+      <div class="step s2"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 18h16M4 6h10M14 3v6M4 12h7"/></svg></div><h3>Cap</h3><p>The lending market reads that number. Total credit can't pass venue exit plus what the issuer's redemption queue will pay. Interest climbs as the exit gets used.</p></div>
+      <div class="step s3"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h13M13 7l5 5-5 5"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/></svg></div><h3>Settle</h3><p>A failed position is auctioned down to the band floor. Whatever nobody buys exits through the issuer's own redemption queue, instead of getting dumped into a thin pool.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.built{--bb:light-dark(#0a0b0d,#15171c);--bt:#f5f6f7;background:var(--bb);color:var(--bt)}
+.built .lede{color:#a9aeb8}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;margin-top:clamp(32px,4vw,56px);background:#2a2d34;border-radius:28px;overflow:hidden}
+.feat{background:var(--bb);padding:28px}
+.feat h3{font-size:22px;margin-bottom:8px}
+.feat p{margin:0;font-size:15.5px;color:#a9aeb8}
+</style>
+<section class="band built">
+  <div class="wrap">
+    <h2>Built the way a security researcher would want it.</h2>
+    <p class="lede">Every rule lives in code that can't be changed after deploy. Nobody holds a key to pause it, upgrade it or move a parameter.</p>
+    <div class="feats">
+      <div class="feat"><h3>No admin keys</h3><p>No owner, no pause, no upgrade path. CI fails the build if a privileged function ever appears.</p></div>
+      <div class="feat"><h3>Fails closed</h3><p>A stale or disputed reading stops new credit. It never guesses.</p></div>
+      <div class="feat"><h3>Lenders exit at the lower number</h3><p>Shares redeem at the lesser of book value and what the book can actually realize.</p></div>
+      <div class="feat"><h3>Measured, never asserted</h3><p>Every market figure here comes from a pinned Ethereum block and a command that reproduces it.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.status .sgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 0 28px 44px}
+.tl li::before{content:"";position:absolute;left:11px;top:28px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.dot{position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+.tl li.done .dot{background:var(--blue);box-shadow:none}
+.tl li.done .dot svg{width:13px;height:13px}
+.tl li.next .dot{box-shadow:inset 0 0 0 2px var(--blue)}
+.tl h3{font-size:20px;letter-spacing:-.02em}
+.tl p{margin:6px 0 0;color:var(--soft);font-size:15.5px}
+.tag{display:inline-block;font:600 12.5px Inter,sans-serif;padding:3px 10px;border-radius:999px;background:var(--card);color:var(--soft);margin-left:8px;vertical-align:2px}
+.tl li.next .tag{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue2)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.num{background:var(--card);border-radius:20px;padding:18px}
+.num b{display:block;font:600 clamp(28px,3vw,38px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.num span{font-size:13px;color:var(--soft)}
+@media(max-width:860px){.status .sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band status" id="status">
+  <div class="wrap sgrid">
+    <div>
+      <h2>Where it stands, plainly.</h2>
+      <p class="lede">The first market lends wstETH against ezETH and settles through Renzo's stETH withdrawal queue. Nothing holds funds today.</p>
+      <div class="nums">
+        <div class="num"><b>1,195</b><span>lines in audit scope</span></div>
+        <div class="num"><b>247</b><span>offline tests</span></div>
+        <div class="num"><b>0</b><span>admin keys</span></div>
+      </div>
+    </div>
+    <ol class="tl">
+      <li class="done"><span class="dot"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 7.5l2.6 2.5L11 4"/></svg></span><h3>Built and tested against mainnet</h3><p>Fork tests run the market against Renzo's real queue through issuer pauses, stETH depegs, rate drops and a Lido negative rebase.</p></li>
+      <li class="done"><span class="dot"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 7.5l2.6 2.5L11 4"/></svg></span><h3>Internal review closed, code frozen</h3><p>Every finding fixed with a regression test. Scope and known issues written up for auditors.</p></li>
+      <li class="next"><span class="dot"></span><h3>Independent audit<span class="tag">Next</span></h3><p>A public audit competition on the frozen code.</p></li>
+      <li><span class="dot"></span><h3>Measurement layer on mainnet</h3><p>Read-only exit readings any lending market can consume. Ships first.</p></li>
+      <li><span class="dot"></span><h3>Lending market on mainnet</h3><p>Only after the audit report is in.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.contact{padding-top:0}
+.cta{background:var(--blue);color:#fff;border-radius:36px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:end}
+.cta h2{font-size:clamp(34px,4.4vw,56px)}
+.cta p{margin:18px 0 0;color:#dbe6ff;max-width:54ch}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:0 20px;border-radius:18px;background:#ffffff1f;text-decoration:none;font-weight:600;transition:background .2s}
+.links a:hover{background:#ffffff33}
+.links a span{font-weight:400;color:#dbe6ff;overflow-wrap:anywhere;text-align:right}
+.cta a:focus-visible{outline-color:#fff}
+@media(max-width:860px){.cta{grid-template-columns:minmax(0,1fr)}}
+footer{max-width:1180px;margin:0 auto;padding:28px max(5vw,20px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--soft)}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cta">
+    <div>
+      <h2>Run your book through Keel.</h2>
+      <p>I'm Adam Dennis, the founder. I hunt bugs in DeFi protocols, as beasy on Cantina and abodee on HackerOne, and I built Keel after watching lenders list collateral they couldn't sell. If you run a lending market, curate a vault or issue a redeemable asset, send me the market and I'll send back its exit read.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:founder@keelrisk.xyz">Email<span>founder@keelrisk.xyz</span></a>
+      <a href="https://x.com/keelriskxyz">X<span>@keelriskxyz</span></a>
+    </div>
+  </div>
+</section>
+<footer><span>Keel, 2026</span><span>Pre-audit software, not deployed to mainnet. Nothing here is an offer or financial advice.</span></footer>
+
+<script>
+{
+const books=[
+  {id:"rseth",tab:"rsETH",name:"rsETH",sub:"Restaked ETH",coin:"rs",color:"#7b61ff",l1:"Supply listed",v1:"$549M",v2:"$0",share:0,pct:"0%",cap:"of listed value sellable inside a 15% move",pill:"No sale path",src:"Ethereum block 26,518,100. Exit read inside a 15% price band."},
+  {id:"ezeth",tab:"ezETH",name:"ezETH",sub:"Renzo restaked ETH",coin:"ez",color:"#1e8e3e",l1:"Supply listed",v1:"$70.6M",v2:"0.29 ETH",share:0.0007,pct:"<0.01%",cap:"of listed value sellable inside a 15% move",pill:"Thin exit",src:"Ethereum block 26,518,100. Exit read inside a 15% price band."},
+  {id:"invusd",tab:"invUSD",name:"invUSD book",sub:"Debt backed by sINV",coin:"in",color:"#0052ff",l1:"Debt outstanding",v1:"$204k",v2:"$13.4k",share:6.6,pct:"6.6%",cap:"of the debt coverable by selling INV inside a 15% move",pill:"33% LTV, healthy",ok:true,src:"Ethereum block 26,563,765. sINV redeems to INV instantly; INV exit read inside a 15% band."}
+];
+const $=id=>document.getElementById(id);
+const tabs=$("tabs");
+tabs.innerHTML=books.map((b,i)=>`<button role="tab" id="t-${b.id}" aria-selected="${i===0}">${b.tab}</button>`).join("");
+const show=i=>{
+  const b=books[i];
+  tabs.querySelectorAll("button").forEach((t,j)=>t.setAttribute("aria-selected",j===i));
+  $("coin").textContent=b.coin;$("coin").style.background=b.color;
+  $("aname").textContent=b.name;$("asub").textContent=b.sub;
+  $("pill").textContent=b.pill;$("pill").style.color=b.ok?"#1e8e3e":"";$("pill").style.background=b.ok?"color-mix(in srgb,#1e8e3e 16%,transparent)":"";
+  $("pct").textContent=b.pct;$("cap").textContent=b.cap;
+  $("l1").textContent=b.l1;$("v1").textContent=b.v1;$("v2").textContent=b.v2;
+  const vis=b.share<=0?0:Math.max(b.share,1.2);
+  $("arc").setAttribute("stroke-dasharray",`${vis} 100`);
+  $("arc").style.opacity=vis===0?0:1;
+  $("b2").style.width=(b.share<=0?0:Math.max(b.share,0.8))+"%";
+  $("src").textContent=b.src;
+};
+tabs.addEventListener("click",e=>{const btn=e.target.closest("button");if(!btn)return;show([...tabs.children].indexOf(btn));});
+tabs.addEventListener("keydown",e=>{const btns=[...tabs.children];const i=btns.indexOf(document.activeElement);if(i<0)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=(i+(e.key==="ArrowRight"?1:btns.length-1))%btns.length;btns[n].focus();show(n);e.preventDefault();}});
+show(0);
+}
+</script>
+</body>
+</html>
