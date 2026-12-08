@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keel</title>
-<meta name="description" content="Keel measures what DeFi collateral can actually be sold or redeemed for, and lends against that number.">
-<meta property="og:title" content="Keel">
-<meta property="og:description" content="Collateral priced at its exit. Keel measures what DeFi collateral can actually be sold or redeemed for, and lends against that number.">
+<title>Terzi</title>
+<meta name="description" content="Terzi measures what DeFi collateral can actually be sold or redeemed for, and lends against that number.">
+<meta property="og:title" content="Terzi">
+<meta property="og:description" content="Collateral priced at its exit. Terzi measures what DeFi collateral can actually be sold or redeemed for, and lends against that number.">
 <meta property="og:url" content="https://keelrisk.xyz/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:site" content="@keelriskxyz">
 <meta name="theme-color" content="#0a0b0d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a0b0d'/%3E%3Cg transform='translate%284 1.8%29 scale%28.2%29'%3E%3Cpath d='M47 48L55 31L59 38L65 25L74 48Z' fill='%23fff'/%3E%3Cpath d='M20 52H100' stroke='%232f74ff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M39 58L83 58L88 69L81 80L85 92L73 103L64 116L56 105L46 98L48 84L38 71Z' fill='%232f74ff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a0b0d'/%3E%3Crect x='8' y='8' width='16' height='4' rx='1' fill='%232f74ff'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,7 +40,7 @@ h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;le
 <style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line)}
 .navin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:14px max(5vw,20px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-right:auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 18px/1 "Inter Tight",sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-right:auto}
 .brand svg{width:28px;height:28px}
 .nav a.l{text-decoration:none;color:var(--soft);font-size:15px;font-weight:500}
 .nav a.l:hover{color:var(--ink)}
@@ -53,7 +52,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 @media(max-width:640px){.nav a.l{display:none}}
 </style>
 <nav class="nav"><div class="navin">
-  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a0b0d"/><g transform="translate(4 1.8) scale(.2)"><path d="M47 48L55 31L59 38L65 25L74 48Z" fill="#fff"/><path d="M20 52H100" stroke="#2f74ff" stroke-width="5" stroke-linecap="round"/><path d="M39 58L83 58L88 69L81 80L85 92L73 103L64 116L56 105L46 98L48 84L38 71Z" fill="#2f74ff"/></g></svg>Keel</a>
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a0b0d"/><rect x="8" y="8" width="16" height="4" rx="1" fill="#2f74ff"/><rect x="14" y="12" width="4" height="13" rx="1" fill="#fff"/></svg>Terzi</a>
   <a class="l" href="#gap">The gap</a>
   <a class="l" href="#how">How it works</a>
   <a class="l" href="#status">Status</a>
@@ -95,10 +94,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   <div class="wrap hgrid">
     <div>
       <h1>Lend against what's real. <span>Price collateral at its exit.</span></h1>
-      <p class="lede">DeFi lenders list restaking tokens, vault shares and governance tokens at oracle price. When a position fails, the sale clears far below that mark. Keel measures what collateral can actually be sold or redeemed for, on chain, and caps credit at that number.</p>
+      <p class="lede">DeFi lenders list restaking tokens, vault shares and governance tokens at oracle price. When a position fails, the sale clears far below that mark. Terzi measures what collateral can actually be sold or redeemed for, on chain, and caps credit at that number.</p>
       <div class="ctas"><a class="btn" href="#contact">Get an exit read</a><a class="btn ghost" href="#how">How it works</a></div>
     </div>
-    <div class="app" aria-label="Keel exit read">
+    <div class="app" aria-label="Terzi exit read">
       <div class="tabs" role="tablist" id="tabs"></div>
       <div class="panel">
         <div class="ptop">
@@ -243,16 +242,15 @@ footer{max-width:1180px;margin:0 auto;padding:28px max(5vw,20px) 40px;display:fl
 <section class="band contact" id="contact">
   <div class="wrap cta">
     <div>
-      <h2>Run your book through Keel.</h2>
-      <p>I'm Adam Dennis, the founder. I come from smart contract security research, where the job is finding how DeFi protocols fail, and I built Keel after watching lenders list collateral they couldn't sell. If you run a lending market, curate a vault or issue a redeemable asset, send me the market and I'll send back its exit read.</p>
+      <h2>Run your book through Terzi.</h2>
+      <p>I'm Adam Dennis, the founder. I come from smart contract security research, where the job is finding how DeFi protocols fail, and I built Terzi after watching lenders list collateral they couldn't sell. If you run a lending market, curate a vault or issue a redeemable asset, send me the market and I'll send back its exit read.</p>
     </div>
     <div class="links">
       <a href="mailto:founder@keelrisk.xyz">Email<span>founder@keelrisk.xyz</span></a>
-      <a href="https://x.com/keelriskxyz">X<span>@keelriskxyz</span></a>
     </div>
   </div>
 </section>
-<footer><span>Keel, 2026</span><span>Pre-audit software, not deployed to mainnet. Nothing here is an offer or financial advice.</span></footer>
+<footer><span>Terzi, 2026</span><span>Pre-audit software, not deployed to mainnet. Nothing here is an offer or financial advice.</span></footer>
 
 <script>
 {
